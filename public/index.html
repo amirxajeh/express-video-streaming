@@ -37,11 +37,32 @@
     const video = document.getElementById("video");
 
     const manifestUrl =
-      "http://localhost:3000/videos/1766907913979/manifest.mpd";
+      "http://localhost:3000/videos/1766914012329/manifest.mpd";
 
     const player = dashjs.MediaPlayer().create();
 
     player.initialize(video, manifestUrl, true);
+
+    // Enable UI for quality selection
+    player.updateSettings({
+      streaming: {
+        abr: {
+          autoSwitchBitrate: true // true = automatic, false = manual
+        }
+      }
+    });
+
+    // Wait for manifest loaded before querying bitrates
+    player.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
+      // const bitrates = player.getBitrateInfoListFor("video"); // now works
+      const availableQualities = player.getRepresentationsByType('video');
+      const targetRepresentation = availableQualities;
+
+      console.log(targetRepresentation)
+
+      // Example: manually set quality to the second option (index 1)
+      // player.setQualityFor("video", 1);
+    });
 
     player.on(dashjs.MediaPlayer.events.ERROR, (e) => {
       console.error("DASH error:", e);
