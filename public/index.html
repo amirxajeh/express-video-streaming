@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MPEG-DASH Video Player</title>
+
+  <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    video {
+      width: 100%;
+      max-width: 960px;
+      background: black;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>MPEG-DASH Streaming</h2>
+
+  <video id="video" controls autoplay muted></video>
+
+  <script>
+    const video = document.getElementById("video");
+
+    const manifestUrl =
+      "http://localhost:3000/videos/1766907913979/manifest.mpd";
+
+    const player = dashjs.MediaPlayer().create();
+
+    player.initialize(video, manifestUrl, true);
+
+    player.on(dashjs.MediaPlayer.events.ERROR, (e) => {
+      console.error("DASH error:", e);
+    });
+
+    window.addEventListener("beforeunload", () => {
+      player.reset();
+    });
+  </script>
+
+</body>
+</html>
